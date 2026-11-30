@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#d1ffff">
+  <meta name="description" content="名古屋店ふゆまつり2026 参加者向けガイド。タイムテーブル・イベント一覧・MY予定。">
+  <title>名古屋店ふゆまつり2026 ガイド</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="kv" id="kv">
+      <!-- 公式キービジュアル。画像が読めない場合はテキストヘッダーに切り替わります -->
+      <div class="kv-crop" id="kvCrop" hidden><img id="kvImg" alt="名古屋店ふゆまつり2026 12.21（月）"></div>
+      <div class="kv-fallback" id="kvFallback">
+        <p class="kv-sub">リアル脱出ゲーム名古屋店</p>
+        <h1 class="kv-title">名古屋店ふゆまつり<span>2026</span></h1>
+        <p class="kv-date" id="kvDate"></p>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="メニュー">
+    <button class="tab is-active" role="tab" data-tab="timetable" aria-selected="true">
+      <span class="tab-ico" aria-hidden="true">▦</span>タイムテーブル
+    </button>
+    <button class="tab" role="tab" data-tab="list" aria-selected="false">
+      <span class="tab-ico" aria-hidden="true">☰</span>イベント一覧
+    </button>
+    <button class="tab" role="tab" data-tab="my" aria-selected="false">
+      <span class="tab-ico" aria-hidden="true">★</span>MY予定<span class="badge" id="myBadge" hidden>0</span>
+    </button>
+    <button class="tab" role="tab" data-tab="info" aria-selected="false">
+      <span class="tab-ico" aria-hidden="true">i</span>インフォ
+    </button>
+  </nav>
+
+  <main>
+    <!-- タイムテーブル -->
+    <section class="panel is-active" id="panel-timetable" role="tabpanel">
+      <div class="filter" id="ttFilter" role="group" aria-label="ホール絞り込み"></div>
+      <p class="hint">← 横にスクロールしてホールを比較 →　カードをタップで詳細</p>
+      <div class="tt-scroll" id="ttScroll">
+        <div class="tt" id="tt"></div>
+      </div>
+      <h2 class="sec-title"><span>ALL DAY / FREE</span>無料・館内周遊イベント</h2>
+      <div id="freeArea" class="free-area"></div>
+    </section>
+
+    <!-- イベント一覧 -->
+    <section class="panel" id="panel-list" role="tabpanel">
+      <div class="search">
+        <input type="search" id="q" placeholder="イベント名・キーワードで検索" aria-label="イベント検索">
+      </div>
+      <div class="filter" id="listFilter" role="group" aria-label="ホール絞り込み"></div>
+      <div id="eventList" class="cards"></div>
+    </section>
+
+    <!-- MY予定 -->
+    <section class="panel" id="panel-my" role="tabpanel">
+      <div class="my-head">
+        <h2 class="sec-title"><span>MY SCHEDULE</span>MY予定</h2>
+        <p class="my-count" id="myCount"></p>
+      </div>
+      <div id="myWarn"></div>
+      <div id="myList" class="cards"></div>
+    </section>
+
+    <!-- インフォ -->
+    <section class="panel" id="panel-info" role="tabpanel">
+      <div id="infoArea"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>イベント情報は<a href="https://realdgame.jp/shop/nagoya/events/winterfes2026/" target="_blank" rel="noopener">公式ページ</a>を正とします。</p>
+    <p>終了時刻は所要時間から算出した目安です。</p>
+  </footer>
+
+  <!-- 詳細モーダル -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal-bg" data-close></div>
+    <div class="modal-body" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+      <button class="modal-x" data-close aria-label="閉じる">×</button>
+      <div id="mContent"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
